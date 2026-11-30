@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import CalculateTemperatureDelta from "./Projects/CalculateTemperatureDelta";
+import ScratchCosmicDodger from "./Projects/ScratchCosmicDodger";
+import ScratchGeometryGenerator from "./Projects/ScratchGeometryGenerator";
 import ProjectsMenu from "./Pages/ProjectsMenu";
 import Project from "./Project";
 import MenuPanel from "./MenuPanel";
@@ -9,10 +11,14 @@ import AboutPage from "./Pages/AboutPage";
 
 const projectsFiles = {
     "CalculateTemperatureDelta": CalculateTemperatureDelta,
+    "ScratchCosmicDodger": ScratchCosmicDodger,
+    "ScratchGeometryGenerator": ScratchGeometryGenerator,
 };
 
 export type ProjectId =
     | "CalculateTemperatureDelta"
+    | "ScratchCosmicDodger"
+    | "ScratchGeometryGenerator"
 
 export type Page = "Projekty" | "O stronie" | "null"
 

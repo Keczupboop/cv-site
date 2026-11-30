@@ -1,9 +1,25 @@
 "use client";
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { ProjectId } from "./page";
 
-export default function CodePanel() {
+type CodePanelProps = {
+    tsxCode: React.ReactNode;
+    pyCode: React.ReactNode;
+    projectID: ProjectId | null
+}
+
+export default function CodePanel({ tsxCode, pyCode, projectID }: CodePanelProps) {
     const [language, setLanguage] = useState("ts")
+    const [tsCode, setTsCode] = useState("")
+
+    useEffect(() => {
+        fetch(`/Code/${projectID}/typescript.tsx`)
+            .then((response) => response.text())
+            .then((text) => setTsCode(text))
+    }, [projectID])
+
+    console.log(projectID)
 
     return (
         <div className="w-full rounded-xl border border-gray-800 bg-slate-950 text-slate-100 shadow-xl overflow-hidden font-sans my-8">
@@ -46,7 +62,8 @@ export default function CodePanel() {
             {/* Obszar kodu */}
             <div className="p-4 overflow-x-auto bg-slate-950">
                 <pre className="font-mono text-sm leading-relaxed text-slate-200">
-                <code>123</code>
+                    {/*<code>{tsCode}</code>*/}
+                    <div>{tsxCode}</div>
                 </pre>
             </div>
         </div>

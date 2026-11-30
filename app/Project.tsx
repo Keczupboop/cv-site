@@ -1,6 +1,7 @@
 import { JSX } from "react/jsx-runtime";
 import ProjectPanel from "./ProjectPanel";
 import { ProjectId } from "./page";
+import { projects } from "./Projects/ProjectData";
 
 type ProjectProps = {
     SelectedProject: () => JSX.Element
@@ -15,7 +16,7 @@ export default function Project( { SelectedProject, projectID }: ProjectProps ) 
                 {/* Header */}
                 <header className="border-b border-gray-200 pb-4">
                     <h1 className="text-2xl font-bold text-green-300 sm:text-3xl">
-                        Kalkulator ΔT
+                        {projects.find((item) => item.name === projectID)?.displayName}
                     </h1>
                 </header>
 
